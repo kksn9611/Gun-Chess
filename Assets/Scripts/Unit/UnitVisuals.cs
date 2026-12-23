@@ -50,6 +50,7 @@ public class UnitVisuals : MonoBehaviour
     private GameObject skillProjectilePrefab;
 
     private CancellationTokenSource cts;
+    private CancellationTokenSource healCts; // heal effect lifecycle
     private UniTaskCompletionSource fireSignal;
     private UniTaskCompletionSource skillSignal;
 
@@ -135,20 +136,29 @@ public class UnitVisuals : MonoBehaviour
     {
         cts?.Cancel();
         cts?.Dispose();
+        CancelHealEffect();
     }
 
+    /// <summary>Show the heal VFX for 1.5 seconds. Healing again restarts the timer.</summary>
     public void PlayHealEffect()
     {
         if(healEffect == null) return;
 
+        CancelHealEffect();
+        healCts = new CancellationTokenSource();
         healEffect.SetActive(true);
-        HealEffectDisable().Forget();
-
+        HealEffectDisable(healCts.Token).Forget();
     }
-    public async UniTaskVoid HealEffectDisable()
+    private async UniTaskVoid HealEffectDisable(CancellationToken ct)
     {
-        await UniTask.Delay(1500);
+        await UniTask.Delay(1500, cancellationToken: ct);
         healEffect.SetActive(false);
+    }
+    private void CancelHealEffect()
+    {
+        healCts?.Cancel();
+        healCts?.Dispose();
+        healCts = null;
     }
 
     /// <summary>Show the shield VFX while a shield is active, hide it when depleted.</summary>

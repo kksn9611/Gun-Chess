@@ -16,7 +16,7 @@ public class UnitAnimator : MonoBehaviour
     [SerializeField] private float skillAnimLength = 1.0f;
 
     public float SkillAnimLength => skillAnimLength;
-    private CancellationTokenSource cts;
+    private CancellationTokenSource slowCts; // SlowAnimation lifecycle
 
     private void Awake()
     {
@@ -25,7 +25,6 @@ public class UnitAnimator : MonoBehaviour
         stats = GetComponent<UnitStats>();
         ai.OnStateChanged += OnStateChanged;
         stats.OnAttSpdChanged += OnAttSpdChanged;
-        cts = new CancellationTokenSource();
     }
     private void OnStateChanged(UnitState state)
     {
@@ -60,16 +59,26 @@ public class UnitAnimator : MonoBehaviour
     {
         animator.CrossFade("Stun",0.1f);
     }
+    /// <summary>Slow the animation for a time. Calling again restarts the timer. Called by Animation Event.</summary>
     public void SlowAnimation(float time)
     {
         if (ai.CurrentState == UnitState.Dead) return;
-        PauseAnimationAsync(time).Forget();
+        CancelSlow();
+        slowCts = new CancellationTokenSource();
+        PauseAnimationAsync(time, slowCts.Token).Forget();
     }
-    private async UniTaskVoid PauseAnimationAsync(float time)
+    private async UniTaskVoid PauseAnimationAsync(float time, CancellationToken ct)
     {
         animator.speed = 0.2f;
-        await UniTask.WaitForSeconds(time, cancellationToken: cts.Token).SuppressCancellationThrow();
+        bool canceled = await UniTask.WaitForSeconds(time, cancellationToken: ct).SuppressCancellationThrow();
+        if (canceled) return; // unit destroyed or slowed again
         animator.speed = 1f;
+    }
+    private void CancelSlow()
+    {
+        slowCts?.Cancel();
+        slowCts?.Dispose();
+        slowCts = null;
     }
     public void ResumeAnimation()
     {
@@ -113,5 +122,6 @@ public class UnitAnimator : MonoBehaviour
             ai.OnStateChanged -= OnStateChanged;
         if (stats != null)
             stats.OnAttSpdChanged -= OnAttSpdChanged;
+        CancelSlow();
     }
 }

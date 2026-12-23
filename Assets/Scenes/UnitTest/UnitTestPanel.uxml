@@ -1,0 +1,50 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <Style src="project://database/Assets/Scenes/UnitTest/UnitTestPanel.uss" />
+    <ui:VisualElement name="layout" picking-mode="Ignore" class="layout">
+        <ui:VisualElement name="left" class="panel">
+            <ui:Label text="Units" class="title" />
+            <ui:TextField name="search" placeholder-text="Search name or skill" />
+            <ui:ListView name="catalog" class="list" />
+            <ui:Label text="Place as" class="title" />
+            <ui:RadioButtonGroup name="team" choices="Player,Enemy" value="0" class="row-group" />
+            <ui:VisualElement name="brush-options" />
+            <ui:Button name="add" text="Add to a free tile" />
+        </ui:VisualElement>
+        <ui:VisualElement name="center" picking-mode="Ignore" class="center">
+            <ui:VisualElement name="bar" class="panel bar">
+                <ui:Button name="start" text="Start" class="primary" />
+                <ui:Button name="restart" text="Restart" />
+                <ui:Button name="pause" text="Pause" />
+                <ui:RadioButtonGroup name="speed" class="row-group speed" />
+                <ui:Label name="status" class="status" />
+                <ui:Button name="board-view" text="Board view" />
+                <ui:Button name="clear" text="Clear" />
+            </ui:VisualElement>
+            <ui:VisualElement picking-mode="Ignore" class="grow" />
+            <ui:Label name="message" picking-mode="Ignore" class="message" />
+            <ui:Label name="help" picking-mode="Ignore" class="help" text="Left click: place / select    Left drag: move    Right drag: orbit    Middle drag: pan    Wheel: zoom&#10;Space: start / reset    R: restart    P: pause    F: focus    B: board view    Del: remove    Esc: cancel" />
+        </ui:VisualElement>
+        <ui:VisualElement name="right" class="panel">
+            <ui:Label text="Lineup" class="title" />
+            <ui:ListView name="lineup" class="list" />
+            <ui:VisualElement name="details">
+                <ui:Label name="selected-name" class="title" />
+                <ui:Label name="selected-stats" class="stats" />
+                <ui:VisualElement name="selected-options" />
+                <ui:VisualElement class="row">
+                    <ui:FloatField name="amount" label="HP" value="100" class="amount" />
+                    <ui:Button name="damage" text="Damage" />
+                    <ui:Button name="heal" text="Heal" />
+                    <ui:Button name="shield" text="Shield" />
+                </ui:VisualElement>
+                <ui:VisualElement class="row">
+                    <ui:Button name="mp" text="Full MP" />
+                    <ui:Button name="stun" text="Stun 2s" />
+                    <ui:Button name="kill" text="Kill" />
+                    <ui:Button name="focus" text="Focus" />
+                    <ui:Button name="remove" text="Remove" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

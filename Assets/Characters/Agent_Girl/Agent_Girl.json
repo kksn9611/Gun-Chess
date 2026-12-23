@@ -1,0 +1,262 @@
+{
+  "version": 1,
+  "name": "Agent_Girl",
+  "lift": 0.05,
+  "parts": [
+    "MOD_HairBack_Short",
+    "MOD_HairFront_Straight",
+    "MOD_HairTail_Pony",
+    "MOD_Legwear_Loose",
+    "MOD_Shoes_Panda",
+    "SK_Body",
+    "SK_Face",
+    "SK_Legs",
+    "SK_Skin"
+  ],
+  "materials": [
+    {
+      "name": "M_Cloth_Bottom",
+      "baseMap": "",
+      "tintMask": "",
+      "tint": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Cloth_Top",
+      "baseMap": "",
+      "tintMask": "",
+      "tint": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Eyes",
+      "baseMap": "T_Face",
+      "tintMask": "T_Face_Mask",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eyeRight": [
+        0.8105,
+        0.627,
+        0.6756
+      ],
+      "eyeLeft": [
+        0.8105,
+        0.627,
+        0.6756
+      ],
+      "expression": 0.0,
+      "eyeRow": -2.0,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Hair",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.447,
+        0.518,
+        0.565
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Mouth",
+      "baseMap": "T_Face",
+      "tintMask": "T_Face_Mask",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0.0,
+      "eyeRow": 0,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Ribbon",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.949,
+        0.69,
+        0.749
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Shoes",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.2813,
+        0.2656,
+        0.2656
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Skin",
+      "baseMap": "T_Base_Skin",
+      "tintMask": "",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Socks",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    }
+  ],
+  "settings": "{\"panel\": {\"skin\": [1.0, 1.0, 1.0], \"expression\": 0, \"eye_shape\": \"Sharp\", \"eye_color\": [0.6217777729034424, 0.35100001096725464, 0.414000004529953], \"eye_split\": false, \"eye_color_right\": [0.8939999938011169, 0.35100001096725464, 0.414000004529953], \"HairFront\": \"MOD_HairFront_Straight\", \"HairBack\": \"MOD_HairBack_Short\", \"HairTail\": \"MOD_HairTail_Pony\", \"Head\": \"NONE\", \"Top\": \"NONE\", \"Bottom\": \"NONE\", \"Legwear\": \"MOD_Legwear_Loose\", \"Shoes\": \"MOD_Shoes_Panda\", \"Back\": \"NONE\", \"Gear\": \"NONE\"}, \"tints\": {\"M_Cloth_Bottom\": [0.6038273572921753, 0.6038273572921753, 0.6038273572921753], \"M_Cloth_Top\": [0.6038273572921753, 0.6038273572921753, 0.6038273572921753], \"M_Hair\": [0.1682220846414566, 0.2310815006494522, 0.2792120575904846], \"M_Hat\": [0.7998367547988892, 0.40897566080093384, 0.49851036071777344], \"M_Ribbon\": [0.8878815174102783, 0.4338795244693756, 0.5209650993347168], \"M_Shoes\": [0.0642959475517273, 0.05735718458890915, 0.05735718458890915], \"M_Skirt\": [0.07323895394802094, 0.06372379511594772, 0.06838485598564148], \"M_Socks\": [1.0, 1.0, 1.0], \"M_Sweater\": [0.49851036071777344, 0.6526004076004028, 0.7689880132675171]}}"
+}
