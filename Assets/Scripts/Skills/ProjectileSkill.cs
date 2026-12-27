@@ -38,9 +38,9 @@ public class ProjectileSkill : BaseSkill
             if (target == null || target.Stats.CurrentHp <= 0)
             {
                 target = caster.AI.FindClosestTarget();
+                if (target == null) break; // no enemies left
                 caster.Movement.LookAtTargetSkill(target.transform, ct).Forget();
             }
-            if (target == null || target.Stats.CurrentHp <= 0) continue; // no enemies left
 
             // Pre-calculate final damages separately (fresh crit roll per cast)
             float baseDmg = caster.Stats.CurrentAtt * caster.Stats.SkillDamageMultiplier;

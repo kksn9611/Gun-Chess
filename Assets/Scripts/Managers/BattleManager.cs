@@ -21,6 +21,7 @@ public class BattleManager : MonoBehaviour
 
 
     // Events //
+    public static event Action OnBattleStarting; // Fires right before OnBattleStart; last chance to settle the board
     public static event Action OnBattleStart;   // Fires on StartBattle(); activates all unit AI
     public static event Action<Team> OnBattleEnd; // Fires on EndBattle(); passes winning team
     public static event Action OnPreparationStart; // Fires on ResetBattle(); Preparation phase begins
@@ -36,6 +37,7 @@ public class BattleManager : MonoBehaviour
             return;
         }
 
+        OnBattleStarting?.Invoke();
         CurrentPhase = Phase.Battle;
         Debug.Log("[BattleManager] Battle started");
         OnBattleStart?.Invoke();

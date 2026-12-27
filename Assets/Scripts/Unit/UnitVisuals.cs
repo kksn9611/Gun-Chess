@@ -243,6 +243,8 @@ public class UnitVisuals : MonoBehaviour
     }
     private async UniTaskVoid BurstAsync(UnitController target, Action onLastHit)
     {
+        fireSignal?.TrySetResult(); // previous attack got no event (very high attack speed): fire it now
+
         // Wait for Animation Event (OnFireEvent)
         fireSignal = new UniTaskCompletionSource();
         await fireSignal.Task.AttachExternalCancellation(cts.Token);

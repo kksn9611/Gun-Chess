@@ -23,7 +23,8 @@ public class GlobalStatBoostBehavior : SynergyBehavior
         IReadOnlyList<UnitController> allies = UnitManager.Instance.GetAlliesOf(unit.CurrentTeam);
         foreach (UnitController ally in allies)
         {
-            if (ally == null || !boosted.Add(ally)) continue; // Add returns false if already boosted
+            if (ally == null || !ally.Stats.TryAddTeamBoost(this)) continue; // already boosted
+            boosted.Add(ally);
             foreach (StatBoostEntry entry in boosts)
                 ally.Stats.ApplyStatModifier(entry.statType, entry.percentBoost);
         }
@@ -37,7 +38,7 @@ public class GlobalStatBoostBehavior : SynergyBehavior
         // pushed below base.
         foreach (UnitController ally in boosted)
         {
-            if (ally == null) continue;
+            if (ally == null || !ally.Stats.TryRemoveTeamBoost(this)) continue; // stats were reset in between
             foreach (StatBoostEntry entry in boosts)
                 ally.Stats.ApplyStatModifier(entry.statType, -entry.percentBoost);
         }

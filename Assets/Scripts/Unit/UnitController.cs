@@ -46,6 +46,8 @@ public class UnitController : MonoBehaviour
 
     /// <summary>Bench ↔ field transition (true = bench)</summary>
     public event Action<bool> OnBenchState;
+    /// <summary>The unit object is gone (UI bars remove themselves)</summary>
+    public event Action OnDestroyed;
     /// <summary>Before attack damage is computed (attacker, target)</summary>
     public event Action<UnitController, UnitController> OnBeforeAttack;
     /// <summary>Attack hit (attacker, target, damage)</summary>
@@ -82,6 +84,7 @@ public class UnitController : MonoBehaviour
     {
         cts?.Cancel();
         cts?.Dispose();
+        OnDestroyed?.Invoke();
     }
 
     /// <summary>

@@ -21,6 +21,7 @@ public class HPBar : MonoBehaviour
         targetUnit.Stats.OnHpChanged += UpdateHp;
         targetUnit.Stats.OnShieldChanged += UpdateShield;
         targetUnit.OnBenchState += BarStateChanged;
+        targetUnit.OnDestroyed += DestroyBar;
         mainCam = Camera.main;
         targetAnchor = uiAnchor;
 
@@ -70,6 +71,12 @@ public class HPBar : MonoBehaviour
         shieldFill.fillAmount = maxHp > 0f ? Mathf.Clamp01(currentShield / maxHp) : 0f;
     }
 
+    /// <summary>LateUpdate can't clean up a hidden bar (dead unit), so the unit's own destruction does.</summary>
+    private void DestroyBar()
+    {
+        if (this != null) Destroy(gameObject);
+    }
+
     private void LateUpdate()
     {
         // Destroy bar only when unit is fully destroyed
@@ -105,6 +112,7 @@ public class HPBar : MonoBehaviour
             targetUnit.Stats.OnHpChanged -= UpdateHp;
             targetUnit.Stats.OnShieldChanged -= UpdateShield;
             targetUnit.OnBenchState -= BarStateChanged;
+            targetUnit.OnDestroyed -= DestroyBar;
         }
     }
 }

@@ -268,7 +268,7 @@ Animator:
   m_GameObject: {fileID: 4104458227381271381}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 7ed2697b68fb6df4ba2bda1f853e0ed4, type: 3}
-  m_Controller: {fileID: 22100000, guid: b0dc5bbbb3ee42e46b4195aa458ea411, type: 2}
+  m_Controller: {fileID: 22100000, guid: d8c7f8dd82902af4aa119afe2cb2d074, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -369,7 +369,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fb4db5a358b2ce94da3b9b9766f48b83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnitMovement
-  rotationAngle: 69
+  rotationAngle: 0
   skillRotationAngle: 59
   rotationDuration: 0.4
 --- !u!114 &9110860316056318244

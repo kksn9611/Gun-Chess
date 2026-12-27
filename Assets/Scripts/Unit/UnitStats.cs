@@ -11,6 +11,8 @@ using UnityEngine;
 [RequireComponent(typeof(UnitController))]
 public class UnitStats : MonoBehaviour
 {
+    public const float MaxDef = 90f; // cap of the effective defense (% damage reduction)
+
     private UnitController unit; // Used for team check in synergy callbacks and behavior.Apply
 
     // Stats //
@@ -44,6 +46,7 @@ public class UnitStats : MonoBehaviour
     [Header("Synergy")]
     [SerializeField] private SynergyState synergyState; // Assigned in Inspector
     private readonly Dictionary<SynergyData, int> appliedSynergyTiers = new Dictionary<SynergyData, int>();
+    private readonly HashSet<SynergyBehavior> teamBoosts = new HashSet<SynergyBehavior>(); // team-wide boosts currently in this unit's stats
     private StatBoostEntry[] appliedAugments; // snapshot of augment deltas currently on this unit (for idempotent reconcile)
 
     // Events //
@@ -67,7 +70,7 @@ public class UnitStats : MonoBehaviour
     public float    CurrentShield  => currentShield;
     public float    CurrentMp      => currentMp;
     public float    CurrentAtt     => currentAtt     * DebuffFactor(StatType.Att);
-    public float    CurrentDef     => currentDef     * DebuffFactor(StatType.Def);
+    public float    CurrentDef     => Mathf.Min(currentDef * DebuffFactor(StatType.Def), MaxDef);
     public float    CurrentMaxHp   => currentMaxHp   * DebuffFactor(StatType.MaxHp);
     public float    CurrentAttRange => currentAttRange;
     public float    CurrentAttSpd  => currentAttSpd;
@@ -103,6 +106,7 @@ public class UnitStats : MonoBehaviour
         currentMaxMp    = data.maxMp;
         currentShield   = 0f;
         debuffFactors.Clear();
+        teamBoosts.Clear();
         mpGainOnAttack  = data.mpGainOnAttack;
         mpGainOnHit     = data.mpGainOnHit;
         skill           = data.skill;
@@ -122,6 +126,7 @@ public class UnitStats : MonoBehaviour
         CancelHealOverTime();
         RemoveAllSynergyBuffs();
         appliedAugments = null; // stats reset to base -> augment snapshot is stale; rebuild re-applies
+        teamBoosts.Clear();     // same for team-wide boosts: a later Remove must not subtract them again
 
         currentShield   = 0f;
         OnShieldChanged?.Invoke(currentShield, unitData.maxHp);
@@ -335,6 +340,12 @@ public class UnitStats : MonoBehaviour
         appliedSynergyTiers.Clear();
     }
 
+    /// <summary>Record a team-wide boost on this unit. False if it already has it.</summary>
+    public bool TryAddTeamBoost(SynergyBehavior source) => teamBoosts.Add(source);
+
+    /// <summary>Forget a team-wide boost. False if this unit doesn't have it (e.g. stats were reset).</summary>
+    public bool TryRemoveTeamBoost(SynergyBehavior source) => teamBoosts.Remove(source);
+
     /// <summary>
     /// Reconcile this unit's augment stat buffs to the given aggregate. Idempotent: removes exactly the
     /// deltas last applied to THIS unit (snapshot), then applies the new set — so repeated rebuilds don't
@@ -379,9 +390,9 @@ public class UnitStats : MonoBehaviour
                 SetAttSpd(attSpdBuffed + unitData.attSpd * (percentDelta / 100f));
                 break;
             case StatType.MaxHp:
-                float hpDelta = unitData.maxHp * (percentDelta / 100f);
-                currentMaxHp += hpDelta;
-                SetHp(currentHp + hpDelta); // Scale current HP proportionally
+                float oldMaxHp = currentMaxHp;
+                currentMaxHp += unitData.maxHp * (percentDelta / 100f);
+                SetHp(currentHp * currentMaxHp / oldMaxHp); // keep the HP ratio: removing + re-applying neither heals nor kills
                 break;
             case StatType.MoveSpd:
                 currentMoveSpd += unitData.moveSpd * (percentDelta / 100f);

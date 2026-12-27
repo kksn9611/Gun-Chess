@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 33fd3f5629293e84c86ba7621c67b9a7, type: 3}
+  m_Name: BoardLook
+  m_EditorClassIdentifier: Assembly-CSharp::BoardLook
+  current:
+    outline: 1
+    outlineWidth: 0.8
+    innerLines: 1
+    map: 1
+    mapMute: 0.35
+    mapDarken: 0.1
+    shade: 1
+    shadeBottom: 0.15
+    shadeTop: 0.2
+  slots:
+  - outline: 1
+    outlineWidth: 0.8
+    innerLines: 1
+    map: 1
+    mapMute: 0.35
+    mapDarken: 0.1
+    shade: 1
+    shadeBottom: 0.15
+    shadeTop: 0.2
+  - outline: 0
+    outlineWidth: 0
+    innerLines: 0
+    map: 0
+    mapMute: 0
+    mapDarken: 0
+    shade: 0
+    shadeBottom: 0
+    shadeTop: 0
+  - outline: 0
+    outlineWidth: 0
+    innerLines: 0
+    map: 0
+    mapMute: 0
+    mapDarken: 0
+    shade: 0
+    shadeBottom: 0
+    shadeTop: 0
+  slotUsed: 010000
+  shader: {fileID: 4800000, guid: 0878c5e8443cb1446995bec9f0c8e711, type: 3}

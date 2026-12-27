@@ -25,6 +25,7 @@ public class MPBar : MonoBehaviour
         targetUnit.Stats.OnMpChanged += UpdateMp;
         targetUnit.Stats.OnHpChanged += OnHpChanged;
         targetUnit.OnBenchState += BarStateChanged;
+        targetUnit.OnDestroyed += DestroyBar;
         mainCam = Camera.main;
         targetAnchor = uiAnchor;
 
@@ -54,6 +55,12 @@ public class MPBar : MonoBehaviour
     {
         if (currentHp <= 0f)
             gameObject.SetActive(false);
+    }
+
+    /// <summary>LateUpdate can't clean up a hidden bar (dead unit), so the unit's own destruction does.</summary>
+    private void DestroyBar()
+    {
+        if (this != null) Destroy(gameObject);
     }
 
     private void LateUpdate()
@@ -91,6 +98,7 @@ public class MPBar : MonoBehaviour
             targetUnit.Stats.OnMpChanged -= UpdateMp;
             targetUnit.Stats.OnHpChanged -= OnHpChanged;
             targetUnit.OnBenchState -= BarStateChanged;
+            targetUnit.OnDestroyed -= DestroyBar;
         }
     }
 }

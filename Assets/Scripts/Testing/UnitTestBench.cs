@@ -19,7 +19,6 @@ public class UnitTestBench : MonoBehaviour
 
     [SerializeField] private UnitSpawner unitSpawner;
     [SerializeField] private SynergyManager synergyManager;
-    [SerializeField] private Transform barsRoot;                // parent of the HP/MP bars
     [Tooltip("Used until a lineup has been saved from the panel")]
     [SerializeField] private List<TestUnitSpec> defaultLineup;
 
@@ -298,7 +297,6 @@ public class UnitTestBench : MonoBehaviour
         if (Phase == BattleManager.Phase.Battle) BattleManager.Instance.EndBattle(Team.Neutral); // lets ground zones and skill VFX clean up
 
         foreach (int id in units.Keys.ToList()) Despawn(id);
-        foreach (Transform bar in barsRoot) Destroy(bar.gameObject); // bars of dead units never remove themselves
         UnitManager.Instance.ClearAll();
         TileManager.Instance.ClearAllOccupied();
 

@@ -42,14 +42,16 @@ public class SynergyManager : MonoBehaviour
     private void OnEnable()
     {
         UnitController.OnUnitSpawned += OnUnitSpawned;
-        BattleManager.OnBattleEnd   += OnBattleEnd;
+        BattleManager.OnBattleStart      += OnBattleStart;
+        BattleManager.OnPreparationStart += OnPreparationStart;
         AugmentManager.OnAugmentsChanged += Recalculate; // re-apply player buffs when augments change
     }
 
     private void OnDisable()
     {
         UnitController.OnUnitSpawned -= OnUnitSpawned;
-        BattleManager.OnBattleEnd   -= OnBattleEnd;
+        BattleManager.OnBattleStart      -= OnBattleStart;
+        BattleManager.OnPreparationStart -= OnPreparationStart;
         AugmentManager.OnAugmentsChanged -= Recalculate;
     }
 
@@ -65,15 +67,22 @@ public class SynergyManager : MonoBehaviour
         Recalculate();
     }
 
-    /// <summary>
-    /// Recalculate synergies on battle end.
-    /// RestorePlayerPositions() triggers PlaceOnTile() → OnBenchState → Recalculate(),
-    /// but we also recalculate after full restore to guarantee final state.
-    /// No Clear() needed — Recalculate() overwrites the entire state each time.
-    /// </summary>
-    private void OnBattleEnd(Team winner)
+    // Field units at battle start: fallen ones keep counting until the next Preparation
+    private readonly List<UnitData> battleRoster = new List<UnitData>();
+
+    /// <summary>Lock in the synergy counts of the units that enter the battle.</summary>
+    private void OnBattleStart()
     {
-        // Recalculate auto-triggers via OnBenchState after RestorePlayerPositions()
+        battleRoster.Clear();
+        foreach (var unit in UnitManager.Instance.playerUnits)
+            if (unit != null && !unit.IsOnBench) battleRoster.Add(unit.Stats.UnitData);
+    }
+
+    /// <summary>All units are restored: count only the current board again.</summary>
+    private void OnPreparationStart()
+    {
+        battleRoster.Clear();
+        Recalculate();
     }
 
     /// <summary>
@@ -96,15 +105,18 @@ public class SynergyManager : MonoBehaviour
         Dictionary<SynergyData, int> synergyCounts = new Dictionary<SynergyData, int>();
         HashSet<string> countedUnits = new HashSet<string>();
 
+        foreach (var data in battleRoster) Tally(data);
         foreach (var unit in UnitManager.Instance.playerUnits)
+            if (unit != null && !unit.IsOnBench) Tally(unit.Stats.UnitData);
+
+        void Tally(UnitData data)
         {
-            if (unit == null || unit.IsOnBench) continue;
-            if (unit.Stats.UnitData == null || unit.Stats.UnitData.synergies == null) continue;
+            if (data == null || data.synergies == null) return;
 
             // Count each champion once by unitName — star tiers share a name, so duplicates don't stack
-            if (!countedUnits.Add(unit.Stats.UnitData.unitName)) continue;
+            if (!countedUnits.Add(data.unitName)) return;
 
-            foreach (var synergy in unit.Stats.UnitData.synergies)
+            foreach (var synergy in data.synergies)
             {
                 if (synergy == null) continue;
                 if (synergyCounts.ContainsKey(synergy))

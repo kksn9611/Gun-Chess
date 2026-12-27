@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: UnitPoolDatabase
   m_EditorClassIdentifier: Assembly-CSharp::UnitPoolDatabase
   baseUnits:
-  - {fileID: 11400000, guid: 31027a546c881644cae731578cf9a9c0, type: 2}
-  - {fileID: 11400000, guid: 03adf36886a957e42acab429c143bead, type: 2}
+  - {fileID: 11400000, guid: 3d52a9728f4a47e49ac4401604b2bfab, type: 2}
+  - {fileID: 11400000, guid: b4b6279ddff107f4684c7f42a37248cf, type: 2}
   - {fileID: 11400000, guid: 042e553ce84ae054c93e6bf5baa384b0, type: 2}
   - {fileID: 11400000, guid: 1141cd08378a8074694c06c27ce3ce33, type: 2}
   - {fileID: 11400000, guid: 45fbf96731472d947922be96d017f183, type: 2}

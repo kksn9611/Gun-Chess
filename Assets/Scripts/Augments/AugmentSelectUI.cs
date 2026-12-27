@@ -13,6 +13,8 @@ public class AugmentSelectUI : MonoBehaviour
     [SerializeField] private AugmentPool pool;            // SO source of truth for offerable augments
     [SerializeField] private bool showOnStart = true;     // TEMPORARY: pop up at game start
 
+    public bool IsOpen { get; private set; } // RoundManager holds the battle start while open
+
     private void Awake() => SetVisible(false);
 
     private void Start()
@@ -26,6 +28,7 @@ public class AugmentSelectUI : MonoBehaviour
         if (options == null || pool == null) return;
         var owned = AugmentManager.Instance != null ? AugmentManager.Instance.Owned : null;
         List<AugmentData> choices = pool.Roll(count, owned);
+        if (choices.Count == 0) return; // nothing to pick: an empty window could never be closed
         for (int i = 0; i < options.Length; i++)
             if (options[i] != null) options[i].Bind(i < choices.Count ? choices[i] : null, Pick);
         SetVisible(true);
@@ -43,6 +46,7 @@ public class AugmentSelectUI : MonoBehaviour
     private void SetVisible(bool on)
     {
         if (group == null) return;
+        IsOpen = on;
         group.alpha = on ? 1f : 0f;
         group.interactable = on;
         group.blocksRaycasts = on;

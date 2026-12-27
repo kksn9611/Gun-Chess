@@ -167,6 +167,7 @@ public class RoundManager : MonoBehaviour
         if (transitioning) return false; // already committing
         if (BattleManager.Instance == null) return false;
         if (BattleManager.Instance.CurrentPhase != BattleManager.Phase.Preparation) return false;
+        if (augmentSelectUI != null && augmentSelectUI.IsOpen) return false; // pick an augment first
 
         if (currentRound < 1 || currentRound > stages.Length)
         {

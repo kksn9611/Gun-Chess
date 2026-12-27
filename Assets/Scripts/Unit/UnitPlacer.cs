@@ -42,6 +42,9 @@ public class UnitPlacer : MonoBehaviour
             mainCamera = Camera.main;
     }
 
+    private void OnEnable()  => BattleManager.OnBattleStarting += ReturnHeldFieldUnit;
+    private void OnDisable() => BattleManager.OnBattleStarting -= ReturnHeldFieldUnit;
+
     private void Update()
     {
         if (!IsActivePhase())
@@ -324,6 +327,14 @@ public class UnitPlacer : MonoBehaviour
         heldUnit     = null;
         originalTile = null;
         HidePlacementOverlays();
+    }
+
+    /// <summary>Field units are locked in battle: put a dragged one back before its AI starts.</summary>
+    private void ReturnHeldFieldUnit()
+    {
+        if (heldUnit == null || !(originalTile is TileScript)) return;
+        heldUnit.transform.position = originalTile.transform.position; // snap: no slide while the AI already moves
+        CancelPlacement();
     }
 
     // Placement Overlays //
