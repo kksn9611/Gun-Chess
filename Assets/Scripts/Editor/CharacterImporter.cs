@@ -4,17 +4,21 @@ using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// Builds a character prefab from the FBX + JSON pair exported by the Blender character panel.
 /// Exporting again under the same name updates model and materials; anything added to the prefab is kept.
 /// </summary>
+/// <remarks>Folders: Characters/{Player|Test|Shared}/{Name}/{Name}.fbx, .json, .prefab. Code passes the character's folder around.</remarks>
 public class CharacterImporter : AssetPostprocessor
 {
     private const string Root = "Assets/Characters/";
+    private const string PlayerFolder = Root + "Player/"; // only these get BodyLook
     private const string TextureFolder = Root + "Shared/Textures/";
     private const string ShaderName = "GunChess/CharacterToon";
     private const string ModelObject = "Model"; // child that holds the FBX instance and the Animator
+    private const float BoneMoved = 0.0001f; // m, the avatar keeps its own copy of the skeleton
 
     private static readonly HashSet<string> pending = new HashSet<string>();
 
@@ -25,6 +29,8 @@ public class CharacterImporter : AssetPostprocessor
     {
         public string name;
         public float lift; // shoe sole height below the bare foot
+        public bool kneel; // has a skirt with a kneeling shape (KneelCloth)
+        public bool sway; // has sway bones for hair and skirt (SwayMotion, DeathLook)
         public MaterialInfo[] materials;
     }
 
@@ -40,6 +46,8 @@ public class CharacterImporter : AssetPostprocessor
         public float[] shadow;
         public float expression;
         public float eyeRow;
+        public float inside; // brightness of the inner side of skirts, 0 = same as outside
+        public float opacity; // 0 = exported before this value existed, solid
     }
 
     // Import Settings //
@@ -60,6 +68,54 @@ public class CharacterImporter : AssetPostprocessor
         importer.SaveAndReimport();
     }
 
+    private static void SetupShapes(ModelImporter importer)
+    {
+        if (importer.importBlendShapes) return;
+
+        importer.importBlendShapes = true;
+        importer.importBlendShapeNormals = ModelImporterNormals.Calculate; // Blender does not write shape normals
+        importer.SaveAndReimport();
+    }
+
+    /// <summary>
+    /// Unity guesses eyes and jaw among the bones below the head and picks hair bones. Take those out of the avatar.
+    /// </summary>
+    private static void SetupSwayAvatar(ModelImporter importer)
+    {
+        HumanDescription description = importer.humanDescription;
+        HashSet<string> bones = new HashSet<string>();
+        Dictionary<string, Vector3> places = new Dictionary<string, Vector3>();
+        foreach (Transform t in AssetDatabase.LoadAssetAtPath<GameObject>(importer.assetPath).GetComponentsInChildren<Transform>(true))
+        {
+            if (IsSwayBone(t.name)) bones.Add(t.name);
+            if (t.parent != null) places[t.name] = t.localPosition;
+        }
+
+        HashSet<string> known = new HashSet<string>();
+        bool moved = false;
+        foreach (SkeletonBone b in description.skeleton)
+        {
+            if (IsSwayBone(b.name)) known.Add(b.name);
+            moved |= places.TryGetValue(b.name, out Vector3 place) && Vector3.Distance(place, b.position) > BoneMoved;
+        }
+        if (moved || !bones.SetEquals(known)) // exported again with other hair or proportions: map the skeleton anew
+        {
+            description.human = new HumanBone[0];
+            description.skeleton = new SkeletonBone[0];
+            importer.humanDescription = description;
+            importer.SaveAndReimport();
+            description = importer.humanDescription;
+        }
+
+        HumanBone[] body = Array.FindAll(description.human, h => !IsSwayBone(h.boneName));
+        if (body.Length == description.human.Length) return;
+        description.human = body;
+        importer.humanDescription = description;
+        importer.SaveAndReimport();
+    }
+
+    private static bool IsSwayBone(string bone) => bone.StartsWith("Sway");
+
     private static void SetupTexture(string path)
     {
         TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(path);
@@ -78,8 +134,8 @@ public class CharacterImporter : AssetPostprocessor
         foreach (string path in imported)
         {
             if (!path.StartsWith(Root)) continue;
-            string character = Path.GetFileNameWithoutExtension(path);
-            if (path == JsonPath(character) || path == ModelPath(character)) pending.Add(character);
+            string folder = Path.GetDirectoryName(path).Replace('\\', '/');
+            if (path == JsonPath(folder) || path == ModelPath(folder)) pending.Add(folder);
         }
         ScheduleBuild();
     }
@@ -90,12 +146,8 @@ public class CharacterImporter : AssetPostprocessor
     [InitializeOnLoadMethod]
     private static void FindUnbuilt()
     {
-        if (!Directory.Exists(Root)) return;
-        foreach (string folder in Directory.GetDirectories(Root))
-        {
-            string character = Path.GetFileName(folder);
-            if (File.Exists(JsonPath(character)) && !File.Exists(PrefabPath(character))) pending.Add(character);
-        }
+        foreach (string folder in CharacterFolders())
+            if (!File.Exists(PrefabPath(folder))) pending.Add(folder);
         ScheduleBuild();
     }
 
@@ -106,32 +158,45 @@ public class CharacterImporter : AssetPostprocessor
         EditorApplication.update += BuildPending; // assets cannot be created during import; delayCall stalls while unfocused
     }
 
-    private static string JsonPath(string character) => $"{Root}{character}/{character}.json";
-    private static string ModelPath(string character) => $"{Root}{character}/{character}.fbx";
-    private static string PrefabPath(string character) => $"{Root}{character}/{character}.prefab";
+    private static string JsonPath(string folder) => $"{folder}/{Path.GetFileName(folder)}.json";
+    private static string ModelPath(string folder) => $"{folder}/{Path.GetFileName(folder)}.fbx";
+    private static string PrefabPath(string folder) => $"{folder}/{Path.GetFileName(folder)}.prefab";
+
+    private static List<string> CharacterFolders()
+    {
+        List<string> folders = new List<string>();
+        if (!Directory.Exists(Root)) return folders;
+        foreach (string group in Directory.GetDirectories(Root))
+            foreach (string path in Directory.GetDirectories(group))
+            {
+                string folder = path.Replace('\\', '/');
+                if (File.Exists(JsonPath(folder))) folders.Add(folder);
+            }
+        return folders;
+    }
 
     private static void BuildPending()
     {
         if (EditorApplication.isCompiling || EditorApplication.isUpdating) return;
         EditorApplication.update -= BuildPending;
 
-        string[] names = new string[pending.Count];
-        pending.CopyTo(names);
+        string[] folders = new string[pending.Count];
+        pending.CopyTo(folders);
         pending.Clear();
-        foreach (string character in names) Build(character);
+        foreach (string folder in folders) Build(folder);
     }
 
     [MenuItem("Tools/Characters/Rebuild All")]
     private static void RebuildAll()
     {
-        if (!AssetDatabase.IsValidFolder(Root.TrimEnd('/'))) return;
-        foreach (string folder in AssetDatabase.GetSubFolders(Root.TrimEnd('/'))) Build(Path.GetFileName(folder));
+        foreach (string folder in CharacterFolders()) Build(folder);
     }
 
-    private static void Build(string character)
+    private static void Build(string folder)
     {
-        TextAsset json = AssetDatabase.LoadAssetAtPath<TextAsset>(JsonPath(character));
-        GameObject model = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath(character));
+        string character = Path.GetFileName(folder);
+        TextAsset json = AssetDatabase.LoadAssetAtPath<TextAsset>(JsonPath(folder));
+        GameObject model = AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath(folder));
         if (json == null || model == null) return; // the other file has not arrived yet
 
         CharacterInfo info = JsonUtility.FromJson<CharacterInfo>(json.text);
@@ -142,27 +207,29 @@ public class CharacterImporter : AssetPostprocessor
             return;
         }
 
-        SetupModel((ModelImporter)AssetImporter.GetAtPath(ModelPath(character)));
-        AssignMaterials(character, info, shader);
-        SavePrefab(character, info.lift);
-        Debug.Log($"[CharacterImporter] {character} ready: {PrefabPath(character)}");
+        SetupModel((ModelImporter)AssetImporter.GetAtPath(ModelPath(folder)));
+        if (info.kneel || info.sway) SetupShapes((ModelImporter)AssetImporter.GetAtPath(ModelPath(folder)));
+        if (info.sway) SetupSwayAvatar((ModelImporter)AssetImporter.GetAtPath(ModelPath(folder)));
+        AssignMaterials(folder, info, shader);
+        SavePrefab(folder, info);
+        Debug.Log($"[CharacterImporter] {character} ready: {PrefabPath(folder)}");
     }
 
     /// <summary>
     /// Write the exported colors into material assets and make the FBX use them.
     /// </summary>
-    private static void AssignMaterials(string character, CharacterInfo info, Shader shader)
+    private static void AssignMaterials(string folder, CharacterInfo info, Shader shader)
     {
-        string folder = $"{Root}{character}/Materials";
-        if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder(Root + character, "Materials");
+        string character = Path.GetFileName(folder);
+        if (!AssetDatabase.IsValidFolder(folder + "/Materials")) AssetDatabase.CreateFolder(folder, "Materials");
 
-        ModelImporter importer = (ModelImporter)AssetImporter.GetAtPath(ModelPath(character));
+        ModelImporter importer = (ModelImporter)AssetImporter.GetAtPath(ModelPath(folder));
         Dictionary<AssetImporter.SourceAssetIdentifier, UnityEngine.Object> map = importer.GetExternalObjectMap();
         bool remapped = false;
 
         foreach (MaterialInfo m in info.materials)
         {
-            string path = $"{folder}/{m.name}.mat";
+            string path = $"{folder}/Materials/{m.name}.mat";
             Material material = AssetDatabase.LoadAssetAtPath<Material>(path);
             if (material == null)
             {
@@ -177,6 +244,9 @@ public class CharacterImporter : AssetPostprocessor
             material.SetColor("_ShadowColor", ToColor(m.shadow));
             material.SetFloat("_Expression", m.expression);
             material.SetFloat("_EyeRow", m.eyeRow);
+            material.SetFloat("_InsideShade", m.inside > 0f ? m.inside : 1f);
+            material.SetFloat("_Part", PartOf(m.name));
+            SetOpacity(material, m.opacity > 0f ? m.opacity : 1f);
             EditorUtility.SetDirty(material);
             AssetDatabase.SaveAssetIfDirty(material); // not SaveAssets, which would also write unrelated dirty assets
 
@@ -189,20 +259,26 @@ public class CharacterImporter : AssetPostprocessor
     }
 
     /// <summary>
-    /// Create the prefab once; later exports only touch the model height, since the nested FBX updates itself.
+    /// Create the prefab once; later exports only touch the model height and the cloth scripts, since the nested FBX updates itself.
     /// </summary>
-    private static void SavePrefab(string character, float lift)
+    private static void SavePrefab(string folder, CharacterInfo info)
     {
-        string path = PrefabPath(character);
+        string character = Path.GetFileName(folder);
+        string path = PrefabPath(folder);
         if (AssetDatabase.LoadAssetAtPath<GameObject>(path) != null)
         {
             GameObject contents = PrefabUtility.LoadPrefabContents(path);
             Transform child = contents.transform.Find(ModelObject);
             if (child == null) Debug.LogWarning($"[CharacterImporter] {character}: '{ModelObject}' child not found, height not updated");
-            else if (!Mathf.Approximately(child.localPosition.y, lift))
+            else
             {
-                child.localPosition = new Vector3(child.localPosition.x, lift, child.localPosition.z);
-                PrefabUtility.SaveAsPrefabAsset(contents, path);
+                bool changed = SetScripts(child.gameObject, info, folder);
+                if (!Mathf.Approximately(child.localPosition.y, info.lift))
+                {
+                    child.localPosition = new Vector3(child.localPosition.x, info.lift, child.localPosition.z);
+                    changed = true;
+                }
+                if (changed) PrefabUtility.SaveAsPrefabAsset(contents, path);
             }
             PrefabUtility.UnloadPrefabContents(contents);
             return;
@@ -213,10 +289,11 @@ public class CharacterImporter : AssetPostprocessor
         {
             GameObject root = new GameObject(character);
             UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(root, scene);
-            GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath(character)), root.transform);
+            GameObject model = (GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(ModelPath(folder)), root.transform);
             model.name = ModelObject;
-            model.transform.localPosition = new Vector3(0f, lift, 0f);
+            model.transform.localPosition = new Vector3(0f, info.lift, 0f);
             model.GetComponent<Animator>().applyRootMotion = false; // units are moved by code
+            SetScripts(model, info, folder);
             PrefabUtility.SaveAsPrefabAsset(root, path);
         }
         finally
@@ -226,6 +303,49 @@ public class CharacterImporter : AssetPostprocessor
     }
 
     // Helpers //
+
+    /// <summary>
+    /// Make a material see-through below 1. It still writes depth, so only its front layer is drawn.
+    /// </summary>
+    private static void SetOpacity(Material material, float opacity)
+    {
+        bool clear = opacity < 1f;
+        Color tint = material.GetColor("_BaseColor");
+        tint.a = opacity;
+        material.SetColor("_BaseColor", tint);
+        material.SetFloat("_SrcBlend", (float)(clear ? BlendMode.SrcAlpha : BlendMode.One));
+        material.SetFloat("_DstBlend", (float)(clear ? BlendMode.OneMinusSrcAlpha : BlendMode.Zero));
+        material.SetFloat("_Cull", (float)(clear ? CullMode.Back : CullMode.Off));
+        material.renderQueue = clear ? (int)RenderQueue.Transparent : -1; // -1 = from the shader
+    }
+
+    /// <summary>
+    /// Add or remove the scripts the character needs. Returns true when the object changed.
+    /// </summary>
+    private static bool SetScripts(GameObject model, CharacterInfo info, string folder)
+    {
+        bool changed = SetScript<KneelCloth>(model, info.kneel);
+        changed |= SetScript<SwayMotion>(model, info.sway);
+        changed |= SetScript<DeathLook>(model, info.sway);
+        changed |= SetScript<BodyLook>(model, folder.StartsWith(PlayerFolder));
+        return changed;
+    }
+
+    private static bool SetScript<T>(GameObject model, bool wanted) where T : MonoBehaviour
+    {
+        T script = model.GetComponent<T>();
+        if (wanted == (script != null)) return false;
+        if (wanted) model.AddComponent<T>();
+        else UnityEngine.Object.DestroyImmediate(script);
+        return true;
+    }
+
+    /// <summary>What the shader needs to know about a surface: 1 hair, 2 eyes and mouth, 0 anything else</summary>
+    private static float PartOf(string material)
+    {
+        if (material.StartsWith("M_Hair")) return 1f;
+        return material.StartsWith("M_Eyes") || material.StartsWith("M_Mouth") ? 2f : 0f;
+    }
 
     private static Texture2D LoadTexture(string character, string texture)
     {

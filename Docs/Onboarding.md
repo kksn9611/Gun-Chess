@@ -107,14 +107,15 @@ Assets/
     Editor/          Batch tools (StarUpGenerator, UI builders, custom inspectors)
     Enums/           StatType, Team, UnitState
   Data/
-    Units/           UnitData.cs, UnitPoolDatabase.cs, {Faction}/Star1|2|3/*.asset, Enemy/
+    Units/           UnitData.cs, UnitPoolDatabase.cs, then {Group}/{Faction}/Star1|2|3/*.asset
+                     Group = Player (own characters, *_Player_StarN) or Soldier (all original units, plus Enemy/)
     Skills/          {Faction}/*.asset
     Synergies/       {Synergy}/{name}.asset + Tier/, Weapons/{Weapon}/, SynergyState.asset
     Augments/        StatAugments/, SynergyAugments/, GoldAugments/ (by rarity), DefaultAugmentPool.asset
     Stages/          Stage1..25.asset
     Shop/            ShopProbabilityTable.asset
   Resources/
-    Prefabs/Units/{Faction}_Units/Star1|2|3/   unit prefabs
+    Prefabs/Units/{Group}/{Faction}_Units/Star1|2|3/   unit prefabs (Group = Player or Soldier)
     Prefabs/Effect/Unit_Skills/                skill VFX
     Prefabs/UI/                                UI prefabs (AugmentSelectPanel, MenuButton, ...)
     Sound/{BGM,Gun,Skill,UI}/                  clips
@@ -440,15 +441,15 @@ Follow `Assets/Scripts/Unit/UnitAI.cs` as the reference file.
 
 | Thing | Pattern | Example |
 |---|---|---|
-| Unit data | `{Faction}_{N}_Star{1\|2\|3}.asset` in `Data/Units/{Faction}/Star{n}/`; dual-synergy units insert the class or weapon: `{Faction}_{Class}_{N}_Star1` | `Chaos_1_Star1`, `Divinity_Enforcer_2_Star1`, `Innovation_AR_1_Star1` |
-| Unit prefab | Same stem as the data, in `Resources/Prefabs/Units/{Faction}_Units/Star{n}/` | `Chaos_1_Star2.prefab` |
+| Unit data | `{Faction}_{N}_Star{1\|2\|3}.asset` in `Data/Units/{Player\|Soldier}/{Faction}/Star{n}/`; dual-synergy units insert the class or weapon: `{Faction}_{Class}_{N}_Star1` | `Chaos_1_Star1`, `Divinity_Enforcer_2_Star1`, `Innovation_AR_1_Star1` |
+| Unit prefab | Same stem as the data, in `Resources/Prefabs/Units/{Player\|Soldier}/{Faction}_Units/Star{n}/` | `Chaos_1_Star2.prefab` |
 | Skill asset | `{F}{N}_{Type}` (F = faction initial); Elite-class units use `{F}_E{N}_` | `C1_AoeCone`, `C_E3_ProjectileSkill`, `C4_ProjectileData` |
 | Skill VFX prefab | `{F}{N}_Skill` or `{F}{N}_Projectiles` in `Resources/Prefabs/Effect/Unit_Skills/` | `H1_Skill.prefab`, `I4_Projectiles.prefab` |
 | Synergy | `Data/Synergies/{Synergy}/{korean name}.asset` + `Tier/{Initial}_Tier N.asset`; weapons under `Weapons/{Weapon}/` | `Synergies/Chaos/혼돈.asset`, `Chaos/Tier/C_Tier 1.asset` |
 | Augment | `{Effect}_{Rarity}.asset` + `{Effect}_{Rarity}_Effect.asset`, in a rarity subfolder | `StatAugments/Bronze/Armor_Bronze.asset`, `SynergyAugments/Pistol_Silver.asset` |
 | Stage | `Stage{N}.asset` in `Data/Stages/` | `Stage16.asset` |
 | Sounds | `Ui_{Action}.wav` in `Resources/Sound/UI/`; ids `Ui{Action}` in `SoundId` | `Ui_Reroll.wav` → `SoundId.UiReroll` |
-| Enemy-only units | `Data/Units/Enemy/Agent_{N}.asset` — never in the pool database | `Agent_1` |
+| Enemy-only units | `Data/Units/Soldier/Enemy/Agent_{N}.asset` — never in the pool database | `Agent_1` |
 
 Star-tier data share the same `unitName` (that is how synergy counting and merges recognize a champion).
 
@@ -456,10 +457,10 @@ Star-tier data share the same `unitName` (that is how synergy counting and merge
 
 #### Recipe A — Add a new champion
 
-1. **Data**: right-click `Assets/Data/Units/{Faction}/Star1` → *Create → Scriptable Objects → UnitData*.
+1. **Data**: right-click `Assets/Data/Units/Soldier/{Faction}/Star1` → *Create → Scriptable Objects → UnitData*.
    Fill `unitName` (Korean), `cost`, `sellPrice`, stats, `synergies`, `skill`, `bulletTrailPrefab`,
    `poolSize`, `mpGainOnAttack/OnHit`, `portrait`, `thumbnail`. Leave `starLevel = 1`.
-2. **Prefab**: build the Star 1 prefab in `Resources/Prefabs/Units/{Faction}_Units/Star1/`. It needs a
+2. **Prefab**: build the Star 1 prefab in `Resources/Prefabs/Units/Soldier/{Faction}_Units/Star1/`. It needs a
    `UnitController` (the other six components are added automatically) and child transforms **FirePoint**
    (muzzle), **HitBox** (chest), **UIAnchor** (above head). Assign `UnitController.uiAnchor`,
    `UnitStats.synergyState` (the shared `SynergyState.asset`), `UnitVisuals` fire point / hit box / sounds,

@@ -159,7 +159,7 @@ public class UnitPlacer : MonoBehaviour
     private void TryPickUp()
     {
         BaseTile tile = RaycastTile();
-        if (tile == null || !tile.IsOccupied) return;
+        if (tile == null) return;
 
         // Battle phase: can only pick from bench slots (field units locked)
         if (IsBenchOnlyPhase())
@@ -219,7 +219,12 @@ public class UnitPlacer : MonoBehaviour
 
         bool heldFromHex  = originalTile is TileScript;
         bool targetIsHex  = targetTile   is TileScript;
-        UnitController other = targetTile.IsOccupied ? GetUnitOnTile(targetTile) : null;
+        UnitController other = GetUnitOnTile(targetTile); // the unit itself, not the occupied flag
+        if (other == null && targetTile.IsOccupied) // reserved: a merge upgrade is about to land here
+        {
+            CancelPlacement();
+            return;
+        }
 
         if (heldFromHex && targetIsHex)
         {

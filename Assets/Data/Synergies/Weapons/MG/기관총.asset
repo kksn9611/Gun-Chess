@@ -13,36 +13,37 @@ MonoBehaviour:
   m_Name: "\uAE30\uAD00\uCD1D"
   m_EditorClassIdentifier: Assembly-CSharp::SynergyData
   synergyName: "\uAE30\uAD00\uCD1D"
-  icon: {fileID: 21300000, guid: 3e6f9c7e557c6ac4cbf73b309e2cf3da, type: 3}
-  inactiveIcon: {fileID: 21300000, guid: f6a23fce8aab4334d9b85f134a2ded7c, type: 3}
+  icon: {fileID: 21300000, guid: 953753523f83daa4fb27bf9cb11060fd, type: 3}
+  inactiveIcon: {fileID: 21300000, guid: 0e100dc05f768fa4f8f2a89db6b3e4dd, type: 3}
+  symbol: {fileID: 3286163911610860551, guid: 699df2f774f73b84cb2b13f9e44bb39c, type: 3}
   isWeapon: 1
   description: "\uAE30\uAD00\uCD1D \uC720\uB2DB\uC740 \uAD11\uC5ED \uC2A4\uD0AC\uC744
     \uD37C\uBD80\uC5B4 \uB2E4\uC218\uC758 \uC801\uC744 \uACF5\uACA9\uD569\uB2C8\uB2E4."
   tiers:
   - requiredCount: 2
     description: "\uB9C8\uB098 \uD68D\uB4DD\uB7C9 +30%"
-    icon: {fileID: 21300000, guid: 4fc65084d09596144affd822a1c6396a, type: 3}
+    icon: {fileID: 21300000, guid: 5d8d10ff477e92d48aee6732e7f3b08c, type: 3}
     sortPrimary: 3
     sortSecondary: 1
     behaviors:
     - {fileID: 11400000, guid: a57f9e068b5acb54695593ce5e6a9d56, type: 2}
   - requiredCount: 4
     description: "\uB9C8\uB098 \uD68D\uB4DD\uB7C9 +60%"
-    icon: {fileID: 21300000, guid: f96cb6165a14b1f438494b711331699f, type: 3}
+    icon: {fileID: 21300000, guid: 83442ab8bf8807247a40d37321f87eb0, type: 3}
     sortPrimary: 2
     sortSecondary: 1
     behaviors:
     - {fileID: 11400000, guid: a493aa6bf5a26064eb42631025b954dc, type: 2}
   - requiredCount: 6
     description: "\uB9C8\uB098 \uD68D\uB4DD\uB7C9 +120%"
-    icon: {fileID: 21300000, guid: 11a37ded8c767534f80678cda491d4ad, type: 3}
+    icon: {fileID: 21300000, guid: 1b58e4b6aec8fdb45ad68cd46d967a4e, type: 3}
     sortPrimary: 1
     sortSecondary: 1
     behaviors:
     - {fileID: 11400000, guid: eae077a9c87347848ad5344edcbaf070, type: 2}
   - requiredCount: 7
     description: "\uB9C8\uB098 \uD68D\uB4DD\uB7C9 +200%"
-    icon: {fileID: 21300000, guid: 494b29e1217174543add580bb874af39, type: 3}
+    icon: {fileID: 21300000, guid: 62a03eef7236b004181eb90603f3dad1, type: 3}
     sortPrimary: 0
     sortSecondary: 1
     behaviors:

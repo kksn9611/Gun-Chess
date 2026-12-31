@@ -41,8 +41,11 @@ public class PersistentBackground : MonoBehaviour
     private void Awake()
     {
         // Duplicate reconciliation: a persistent Background already exists -> this copy is redundant.
+        // It still hands over its placement: each scene fits the Background to its own camera distance.
         if (Instance != null && Instance != this)
         {
+            Instance.transform.SetPositionAndRotation(transform.position, transform.rotation);
+            Instance.transform.localScale = transform.localScale;
             gameObject.SetActive(false);                            // never render even one frame
             Destroy(gameObject);
             return;

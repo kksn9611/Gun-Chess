@@ -35,10 +35,10 @@ public static class StarUpGenerator
 
     private static readonly string[] TargetFactions =
     {
-        "Assets/Resources/Prefabs/Units/Chaos_Units",
-        "Assets/Resources/Prefabs/Units/Divinity_Units",
-        "Assets/Resources/Prefabs/Units/Heretic_Units",
-        "Assets/Resources/Prefabs/Units/Innovation_Units",
+        "Assets/Resources/Prefabs/Units/Soldier/Chaos_Units",
+        "Assets/Resources/Prefabs/Units/Soldier/Divinity_Units",
+        "Assets/Resources/Prefabs/Units/Soldier/Heretic_Units",
+        "Assets/Resources/Prefabs/Units/Soldier/Innovation_Units",
     };
 
     // Star3 recipe //
@@ -57,16 +57,16 @@ public static class StarUpGenerator
     // All factions carrying Star2 folders to promote to Star3.
     private static readonly string[] Star3Factions =
     {
-        "Assets/Resources/Prefabs/Units/Mystic_Units",
-        "Assets/Resources/Prefabs/Units/Chaos_Units",
-        "Assets/Resources/Prefabs/Units/Divinity_Units",
-        "Assets/Resources/Prefabs/Units/Heretic_Units",
-        "Assets/Resources/Prefabs/Units/Innovation_Units",
-        "Assets/Resources/Prefabs/Units/Elite_Units",
+        "Assets/Resources/Prefabs/Units/Soldier/Mystic_Units",
+        "Assets/Resources/Prefabs/Units/Soldier/Chaos_Units",
+        "Assets/Resources/Prefabs/Units/Soldier/Divinity_Units",
+        "Assets/Resources/Prefabs/Units/Soldier/Heretic_Units",
+        "Assets/Resources/Prefabs/Units/Soldier/Innovation_Units",
+        "Assets/Resources/Prefabs/Units/Soldier/Elite_Units",
     };
 
-    private const string ElitePrefabRoot = "Assets/Resources/Prefabs/Units/Elite_Units";
-    private const string EliteDataRoot   = "Assets/Data/Units/Elite";
+    private const string ElitePrefabRoot = "Assets/Resources/Prefabs/Units/Soldier/Elite_Units";
+    private const string EliteDataRoot   = "Assets/Data/Units/Soldier/Elite";
 
 
     // Batch driver //
@@ -324,12 +324,12 @@ public static class StarUpGenerator
 
     private static readonly string[] DataFactions =
     {
-        "Assets/Data/Units/Mystic",
-        "Assets/Data/Units/Chaos",
-        "Assets/Data/Units/Divinity",
-        "Assets/Data/Units/Heretic",
-        "Assets/Data/Units/Innovation",
-        "Assets/Data/Units/Elite",
+        "Assets/Data/Units/Soldier/Mystic",
+        "Assets/Data/Units/Soldier/Chaos",
+        "Assets/Data/Units/Soldier/Divinity",
+        "Assets/Data/Units/Soldier/Heretic",
+        "Assets/Data/Units/Soldier/Innovation",
+        "Assets/Data/Units/Soldier/Elite",
     };
 
     private const float Star3StatMul = 1.7f;

@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4360ac326a21d334a99672283735c1ec, type: 3}
+  m_Name: Innovation_2_SkirtKneel_Star1
+  m_EditorClassIdentifier: Assembly-CSharp::UnitData
+  unitName: "\uC0AC\uC774\uD074\uB86D\uC2A4"
+  unitPrefab: {fileID: 2736525619550198037, guid: 77542e7088075da4f8ecfb2bff0a6c7e, type: 3}
+  portrait: {fileID: 21300000, guid: 63bad5fee730a6641bb6c95c99c28b97, type: 3}
+  thumbnail: {fileID: 21300000, guid: becfff9b312b66c47a85e4b3c43a5363, type: 3}
+  cost: 2
+  sellPrice: 2
+  starLevel: 1
+  upgradeUnit: {fileID: 0}
+  maxHp: 670
+  maxMp: 75
+  att: 32
+  def: 20
+  attRange: 1
+  attSpd: 0.5
+  moveSpd: 2
+  critChance: 0.25
+  critDamage: 1.5
+  synergies:
+  - {fileID: 11400000, guid: e7207f00580a0b1409e6c167e595ec36, type: 2}
+  - {fileID: 11400000, guid: d20966f2767e12c4b813306338b7196f, type: 2}
+  bulletTrailPrefab: {fileID: 4233633851725753956, guid: d5d0cd74f075ca74da098da946d2cb6e, type: 3}
+  skillProjectilePrefab: {fileID: 0}
+  poolSize: 6
+  skillPoolSize: 0
+  skill: {fileID: 11400000, guid: 05588cf1c3828544a8718ce395b76a26, type: 2}
+  mpGainOnAttack: 10
+  mpGainOnHit: 2

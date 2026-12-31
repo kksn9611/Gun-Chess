@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Girl_Divinity_SMG_3_Kneel
+  m_Controller: {fileID: 9100000, guid: 3a5942e2bec825d4a9b387283477a84f, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 7768d8893c2b7c744aaef0addae463d0, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 4d2e7274aeb8e1f468cc94cf12778872, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 40fbde2a68667fd4c86960329b0171b3, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 237513b604551ea429bacd79e7e35f2d, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 5f5385520ffac4879b7dd503d2425e5d, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: fe35a7d9d9f016a43ad97a0bde2b732d, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: ec75fd50a6dd16b41ba4f23600e304aa, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: d8507230b0f3e4044821af09a65a3e66, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: a4f05f41730592e43bcf8e89605d683a, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: c665f838b7c7fd6428f0f34e2ad5a2ee, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 0afd944a148b18f48bff3263caf23039, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 644fed541238cf848adfe841ada16f13, type: 2}

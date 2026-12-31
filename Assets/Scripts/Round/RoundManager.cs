@@ -503,7 +503,9 @@ public class RoundManager : MonoBehaviour
         unit.gameObject.SetActive(true);       // reactivate units deactivated by death
         unit.ResetForNewRound();               // reset stats/state (removes synergy buffs)
         UnitManager.Instance.AddUnit(unit, Team.Player); // register first (Recalculate iterates playerUnits)
-        unit.PlaceOnTile(tile);                // OnBenchState -> synergy recalc
+        // Occupancy was reset already: freeing the battle-end tile could free another unit's home.
+        // Only a benched unit still has a slot to free.
+        unit.PlaceOnTile(tile, clearCurrent: unit.IsOnBench); // OnBenchState -> synergy recalc
     }
 
     /// <summary>
@@ -528,7 +530,7 @@ public class RoundManager : MonoBehaviour
         if (slot != null)
         {
             BenchManager.Instance.AddUnit(unit, slot);
-            unit.PlaceOnBench(slot);
+            unit.PlaceOnBench(slot, clearCurrent: false); // its tile belongs to another unit now
             Debug.LogWarning($"[RoundManager] Reclaimed orphaned unit '{unit.name}' to bench (tile unavailable)");
             return;
         }

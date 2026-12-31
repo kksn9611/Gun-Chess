@@ -71,12 +71,19 @@ public static class UnitStatusWindowBuilder
                 var iconLe = icon.gameObject.AddComponent<LayoutElement>();
                 iconLe.minWidth = 36f; iconLe.minHeight = 36f; iconLe.preferredWidth = 36f; iconLe.preferredHeight = 36f;
 
+                // Symbol over the metal background, same size.
+                var symbol = MakeImage("Symbol", icon.transform, null);
+                symbol.color = new Color32(0x0A, 0x0A, 0x0E, 0xFF);
+                symbol.rectTransform.anchorMin = Vector2.zero; symbol.rectTransform.anchorMax = Vector2.one;
+                symbol.rectTransform.offsetMin = symbol.rectTransform.offsetMax = Vector2.zero;
+
                 var label = MakeText("SynergyName", rowGo.transform, "Trait", 25f, FontStyles.Normal, new Color32(0xE6, 0xE6, 0xF2, 0xFF), TextAlignmentOptions.MidlineLeft, font);
                 label.gameObject.AddComponent<LayoutElement>().flexibleWidth = 1f;
 
                 var row = rowGo.GetComponent<SynergyRowUI>();
                 var rso = new SerializedObject(row);
                 rso.FindProperty("icon").objectReferenceValue  = icon;
+                rso.FindProperty("symbol").objectReferenceValue = symbol;
                 rso.FindProperty("label").objectReferenceValue = label;
                 rso.ApplyModifiedPropertiesWithoutUndo();
                 rows[i] = row;

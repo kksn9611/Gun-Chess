@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: "\uC800\uACA9\uCD1D"
   m_EditorClassIdentifier: Assembly-CSharp::SynergyData
   synergyName: "\uC800\uACA9\uCD1D"
-  icon: {fileID: 21300000, guid: 7b050a170c3b43442b8e23002c2f2c17, type: 3}
-  inactiveIcon: {fileID: 21300000, guid: 2837d3cf021cfac4f84e2a75fbf9996c, type: 3}
+  icon: {fileID: 21300000, guid: 953753523f83daa4fb27bf9cb11060fd, type: 3}
+  inactiveIcon: {fileID: 21300000, guid: 0e100dc05f768fa4f8f2a89db6b3e4dd, type: 3}
+  symbol: {fileID: 3286163911610860551, guid: 34078de84a497264d996949139d03a8b, type: 3}
   isWeapon: 1
   description: "\uC800\uACA9\uCD1D \uC720\uB2DB\uC740 \uAE34 \uC0AC\uAC70\uB9AC\uB85C
     \uD6C4\uBC29\uC5D0\uC11C \uC801\uC744 \uACF5\uACA9\uD569\uB2C8\uB2E4. \uBA40\uB9AC
@@ -23,28 +24,28 @@ MonoBehaviour:
   tiers:
   - requiredCount: 2
     description: "3\uCE78 \uC774\uC0C1, \uCE78\uB9C8\uB2E4 \uACF5\uACA9\uB825 4%+"
-    icon: {fileID: 21300000, guid: 10ae50c0ac239c04893594b0cdb47ede, type: 3}
+    icon: {fileID: 21300000, guid: 5d8d10ff477e92d48aee6732e7f3b08c, type: 3}
     sortPrimary: 3
     sortSecondary: 1
     behaviors:
     - {fileID: 11400000, guid: f5543716b5ca0a749a484cb1e052ae9f, type: 2}
   - requiredCount: 4
     description: "3\uCE78 \uC774\uC0C1, \uCE78\uB9C8\uB2E4 \uACF5\uACA9\uB825 8%+"
-    icon: {fileID: 21300000, guid: 3cf3a8565b7b7934b835cbd873832697, type: 3}
+    icon: {fileID: 21300000, guid: 83442ab8bf8807247a40d37321f87eb0, type: 3}
     sortPrimary: 2
     sortSecondary: 1
     behaviors:
     - {fileID: 11400000, guid: 180ce6bb6e879f74386aa3663e07a949, type: 2}
   - requiredCount: 6
     description: "3\uCE78 \uC774\uC0C1, \uCE78\uB9C8\uB2E4 \uACF5\uACA9\uB825 12%+"
-    icon: {fileID: 21300000, guid: 1b60822e7416e8b4a8761c163986a136, type: 3}
+    icon: {fileID: 21300000, guid: 1b58e4b6aec8fdb45ad68cd46d967a4e, type: 3}
     sortPrimary: 1
     sortSecondary: 1
     behaviors:
     - {fileID: 11400000, guid: e266345a977016d448abdde7f7dd5613, type: 2}
   - requiredCount: 7
     description: "3\uCE78 \uC774\uC0C1, \uCE78\uB9C8\uB2E4 \uACF5\uACA9\uB825 20%+"
-    icon: {fileID: 21300000, guid: 1da15bdc283d3184e82fc15b81093fad, type: 3}
+    icon: {fileID: 21300000, guid: 62a03eef7236b004181eb90603f3dad1, type: 3}
     sortPrimary: 0
     sortSecondary: 1
     behaviors:

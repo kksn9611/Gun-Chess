@@ -13,21 +13,22 @@ MonoBehaviour:
   m_Name: "\uC9D1\uD589"
   m_EditorClassIdentifier: Assembly-CSharp::SynergyData
   synergyName: "\uC9D1\uD589"
-  icon: {fileID: 21300000, guid: bc6009e6544d02844a255be538fdad9e, type: 3}
-  inactiveIcon: {fileID: 21300000, guid: 9335806eac1cc0e409f52b3f5967c5a9, type: 3}
+  icon: {fileID: 21300000, guid: 953753523f83daa4fb27bf9cb11060fd, type: 3}
+  inactiveIcon: {fileID: 21300000, guid: 0e100dc05f768fa4f8f2a89db6b3e4dd, type: 3}
+  symbol: {fileID: 3286163911610860551, guid: d81cdfcca25beda4089dea7671b3a54a, type: 3}
   isWeapon: 0
   description: "\uC0DD\uBA85\uB825 \uD761\uC218\uAC00 \uC99D\uAC00\uD569\uB2C8\uB2E4."
   tiers:
   - requiredCount: 2
     description: "\uC0DD\uBA85\uB825 \uD761\uC218 +15%"
-    icon: {fileID: 21300000, guid: 98380f0737465cc4d8aff4ae9ac1ff91, type: 3}
+    icon: {fileID: 21300000, guid: 5d8d10ff477e92d48aee6732e7f3b08c, type: 3}
     sortPrimary: 3
     sortSecondary: 1
     behaviors:
     - {fileID: 11400000, guid: f04d4f8251b41c44d91051f944466daf, type: 2}
   - requiredCount: 4
     description: "\uC0DD\uBA85\uB825 \uD761\uC218 +25%"
-    icon: {fileID: 21300000, guid: eb24613cabc48f94e857cfff584ac548, type: 3}
+    icon: {fileID: 21300000, guid: 83442ab8bf8807247a40d37321f87eb0, type: 3}
     sortPrimary: 2
     sortSecondary: 1
     behaviors:
@@ -35,7 +36,7 @@ MonoBehaviour:
   - requiredCount: 5
     description: "\uC0DD\uBA85\uB825 \uD761\uC218 +25%\n    \uBAA8\uB4E0 \uC720\uB2DB\uC758
       \uC0DD\uBA85\uB825 \uD761\uC218 +15%"
-    icon: {fileID: 21300000, guid: 85beef81ded576f45bafb7a4dc47ec0c, type: 3}
+    icon: {fileID: 21300000, guid: 1b58e4b6aec8fdb45ad68cd46d967a4e, type: 3}
     sortPrimary: 1
     sortSecondary: 1
     behaviors:
@@ -44,7 +45,7 @@ MonoBehaviour:
   - requiredCount: 6
     description: "\uBAA8\uB4E0 \uC720\uB2DB\uC758 \uC0DD\uBA85\uB825 \uD761\uC218
       +50%"
-    icon: {fileID: 21300000, guid: a0131e464565e5746b2ca492e3ce482f, type: 3}
+    icon: {fileID: 21300000, guid: 62a03eef7236b004181eb90603f3dad1, type: 3}
     sortPrimary: 0
     sortSecondary: 1
     behaviors:

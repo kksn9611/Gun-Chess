@@ -1,0 +1,165 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8281927052537838160
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8573511344112491370}
+  m_Layer: 0
+  m_Name: Chaos_Enforcer_4_Player_Star3
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8573511344112491370
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8281927052537838160}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 5116217110227613506}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &4650755135391731881
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 8573511344112491370}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.04
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      propertyPath: m_Name
+      value: Model
+      objectReference: {fileID: 0}
+    - target: {fileID: 5866666021909216657, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      propertyPath: m_ApplyRootMotion
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1275836316428360494}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7400474363782378832}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 4814527789132810459}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2016440295309266705}
+  m_SourcePrefab: {fileID: 100100000, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+--- !u!4 &5116217110227613506 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+  m_PrefabInstance: {fileID: 4650755135391731881}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &5497669147717545464 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 7a525b0d2f1cce843873a930e2e6cfcd, type: 3}
+  m_PrefabInstance: {fileID: 4650755135391731881}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1275836316428360494
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5497669147717545464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 54dec93847fd82844ad24b4d9f185db0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KneelCloth
+--- !u!114 &7400474363782378832
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5497669147717545464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fec3c5d4bdef4fe48bf96e08c5bb408e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwayMotion
+--- !u!114 &4814527789132810459
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5497669147717545464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77efeec6491df2941a9db4f7ff04b06c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DeathLook
+--- !u!114 &2016440295309266705
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5497669147717545464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9bff1777e71653c4887399b41f5a37d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BodyLook

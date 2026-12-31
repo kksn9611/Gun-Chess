@@ -7,7 +7,8 @@ using TMPro;
 /// </summary>
 public class SynergyRowUI : MonoBehaviour
 {
-    [SerializeField] private Image icon;              // synergy icon
+    [SerializeField] private Image icon;              // metal background
+    [SerializeField] private Image symbol;            // synergy symbol over it
     [SerializeField] private TextMeshProUGUI label;   // synergy name
 
     /// <summary>Show this synergy, or hide the row when null.</summary>
@@ -21,6 +22,11 @@ public class SynergyRowUI : MonoBehaviour
         {
             icon.sprite  = synergy.icon;
             icon.enabled = synergy.icon != null; // no white box when unassigned
+        }
+        if (symbol != null)
+        {
+            symbol.sprite  = synergy.symbol;
+            symbol.enabled = synergy.symbol != null;
         }
     }
 

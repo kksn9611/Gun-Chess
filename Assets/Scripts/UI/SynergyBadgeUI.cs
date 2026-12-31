@@ -12,6 +12,7 @@ public class SynergyBadgeUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 {
     [Header("References")]
     [SerializeField] private Image badge;                // tier icon (active) / inactive icon
+    [SerializeField] private Image symbol;               // synergy symbol over the badge
     [SerializeField] private GameObject largeCountGroup; // bordered box around the big count (toggled active); falls back to largeCountText's object
     [SerializeField] private TextMeshProUGUI largeCountText; // big unit count next to the badge (active only)
     [SerializeField] private TextMeshProUGUI nameText;   // synergy name (top line)
@@ -54,6 +55,11 @@ public class SynergyBadgeUI : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         {
             badge.sprite  = sprite;
             badge.enabled = sprite != null; // no white box when unassigned
+        }
+        if (symbol != null)
+        {
+            symbol.sprite  = synergy.symbol;
+            symbol.enabled = synergy.symbol != null;
         }
         if (nameText != null) nameText.text = synergy.synergyName; // name unchanged in both states
 

@@ -21135,7 +21135,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::UnitTestBench
   unitSpawner: {fileID: 94251566}
   synergyManager: {fileID: 1571213044}
-  barsRoot: {fileID: 525007836}
   defaultLineup:
   - id: 0
     unit: Chaos_1_Star1
@@ -49578,8 +49577,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd22f8c07f7e5a441b62484416944272, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HPBarManager
-  healthBarPrefab: {fileID: 1842791100329214543, guid: 9d3da3869af2ef744903438b7c8c6a47, type: 3}
-  mpBarPrefab: {fileID: 7513697042851592867, guid: ec82a01c6c983d44f9c06c4f3f2b3ce9, type: 3}
+  barPrefab: {fileID: 1842791100329214543, guid: 9d3da3869af2ef744903438b7c8c6a47, type: 3}
   canvasTransform: {fileID: 525007836}
 --- !u!43 &2042012524
 Mesh:

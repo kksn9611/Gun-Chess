@@ -13,6 +13,8 @@ public class SynergyData : ScriptableObject
     public Sprite icon;
     [Tooltip("Icon shown in the synergy panel while no tier is active")]
     public Sprite inactiveIcon;
+    [Tooltip("White SVG drawn over every icon above, tinted by the UI")]
+    public Sprite symbol;
     [Tooltip("Weapon-category synergy — sorts below class synergies while inactive")]
     public bool isWeapon;
 

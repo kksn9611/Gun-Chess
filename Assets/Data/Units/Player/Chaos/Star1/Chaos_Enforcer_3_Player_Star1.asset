@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4360ac326a21d334a99672283735c1ec, type: 3}
+  m_Name: Chaos_Enforcer_3_Player_Star1
+  m_EditorClassIdentifier: Assembly-CSharp::UnitData
+  unitName: "\uD558\uB370\uC2A4"
+  unitPrefab: {fileID: 4104458227381271381, guid: c5bebe2f2f31d99468759667d4b9cad9, type: 3}
+  portrait: {fileID: 21300000, guid: 991a025636a584a45b3f43aeccb771c0, type: 3}
+  thumbnail: {fileID: 21300000, guid: 05d3a03f9a87266429b798304710a08c, type: 3}
+  cost: 3
+  sellPrice: 3
+  starLevel: 1
+  upgradeUnit: {fileID: 11400000, guid: 20f1089a358a4ff488a33d9360eb3f21, type: 2}
+  maxHp: 550
+  maxMp: 55
+  att: 40
+  def: 20
+  attRange: 4
+  attSpd: 0.5
+  moveSpd: 2
+  critChance: 0.25
+  critDamage: 1.5
+  synergies:
+  - {fileID: 11400000, guid: 89cdeefaef3e1d542a344761cdd424c4, type: 2}
+  - {fileID: 11400000, guid: 7c9cce7b91f87de4485c207f9e3ad476, type: 2}
+  - {fileID: 11400000, guid: 0ed94330ffef91c4aac2cbb304ed0765, type: 2}
+  bulletTrailPrefab: {fileID: 4233633851725753956, guid: d5d0cd74f075ca74da098da946d2cb6e, type: 3}
+  skillProjectilePrefab: {fileID: 0}
+  poolSize: 5
+  skillPoolSize: 0
+  skill: {fileID: 11400000, guid: b7b56b6526ae071488599cbd43d4480a, type: 2}
+  mpGainOnAttack: 10
+  mpGainOnHit: 2

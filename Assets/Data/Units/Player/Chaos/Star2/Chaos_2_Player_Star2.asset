@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4360ac326a21d334a99672283735c1ec, type: 3}
+  m_Name: Chaos_2_Player_Star2
+  m_EditorClassIdentifier: Assembly-CSharp::UnitData
+  unitName: "\uC544\uB808\uC2A4"
+  unitPrefab: {fileID: 7339558638033791742, guid: c1cb437c105ee0c48bf464d85f0943b4, type: 3}
+  portrait: {fileID: 21300000, guid: 9dbd6ebc68ee920498f88e65e98e903e, type: 3}
+  thumbnail: {fileID: 0}
+  cost: 2
+  sellPrice: 5
+  starLevel: 2
+  upgradeUnit: {fileID: 11400000, guid: 11a67579d8e3a3749938269d6566d815, type: 2}
+  maxHp: 850
+  maxMp: 55
+  att: 34
+  def: 20
+  attRange: 3
+  attSpd: 0.7
+  moveSpd: 1.25
+  critChance: 0.25
+  critDamage: 1.5
+  synergies:
+  - {fileID: 11400000, guid: 89cdeefaef3e1d542a344761cdd424c4, type: 2}
+  - {fileID: 11400000, guid: 80f7aebb534de7e44b70952cb9b3f6ef, type: 2}
+  bulletTrailPrefab: {fileID: 4233633851725753956, guid: d5d0cd74f075ca74da098da946d2cb6e, type: 3}
+  skillProjectilePrefab: {fileID: 0}
+  poolSize: 5
+  skillPoolSize: 0
+  skill: {fileID: 11400000, guid: 6c51888624500494dbbc483aa1d55ae3, type: 2}
+  mpGainOnAttack: 10
+  mpGainOnHit: 2

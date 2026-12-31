@@ -1,0 +1,605 @@
+{
+  "version": 1,
+  "name": "Chaos_3_Player_Star2",
+  "lift": 0.04,
+  "kneel": true,
+  "sway": true,
+  "parts": [
+    "MOD_Bottom_Tight",
+    "MOD_Gear_Belt",
+    "MOD_HairBack_Tied",
+    "MOD_HairFront_Layered",
+    "MOD_HairTail_HornTwin",
+    "MOD_Hands_Gloves",
+    "MOD_Legwear_Stocking",
+    "MOD_Mouth_Mask",
+    "MOD_Shoes_AnkleBoots",
+    "MOD_Top_HoodieVee",
+    "MOD_Wrist_Bangle",
+    "SK_Face",
+    "SK_Skin"
+  ],
+  "materials": [
+    {
+      "name": "M_Bangle",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.5569,
+        0.5961,
+        0.6667
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_BangleGem",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.5059,
+        0.7686,
+        0.9765
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Eyes",
+      "baseMap": "T_Face",
+      "tintMask": "T_Face_Mask",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eyeRight": [
+        0.6588,
+        0.4196,
+        1.0
+      ],
+      "eyeLeft": [
+        0.6588,
+        0.4196,
+        1.0
+      ],
+      "expression": 3.0,
+      "eyeRow": 2.0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Gear",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Glove",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.1412,
+        0.1451,
+        0.1569
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Guard",
+      "baseMap": "",
+      "tintMask": "",
+      "tint": [
+        0.1121,
+        0.1121,
+        0.1177
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Hair",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.1686,
+        0.1686,
+        0.1686
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Mask",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.1647,
+        0.1529,
+        0.1882
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Mouth",
+      "baseMap": "T_Face",
+      "tintMask": "T_Face_Mask",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 3.0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Pouch",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.451,
+        0.4902,
+        0.5647
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_PouchFlap",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.6392,
+        0.6784,
+        0.749
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Ribbon",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.7137,
+        0.7529,
+        0.8235
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_ShoeHeel",
+      "baseMap": "",
+      "tintMask": "",
+      "tint": [
+        0.1843,
+        0.1608,
+        0.1569
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_ShoeTrim",
+      "baseMap": "",
+      "tintMask": "",
+      "tint": [
+        0.5412,
+        0.3725,
+        0.8157
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Shoes",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.1647,
+        0.1529,
+        0.1882
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Skin",
+      "baseMap": "T_Base_Skin",
+      "tintMask": "",
+      "tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Skirt",
+      "baseMap": "",
+      "tintMask": "",
+      "tint": [
+        0.1647,
+        0.1529,
+        0.1882
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0.55,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Stocking",
+      "baseMap": "",
+      "tintMask": "",
+      "tint": [
+        0.1882,
+        0.1765,
+        0.1882
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_Top",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.1412,
+        0.1451,
+        0.1569
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    },
+    {
+      "name": "M_TopTrim",
+      "baseMap": "T_Module",
+      "tintMask": "T_Module_TintMask",
+      "tint": [
+        0.7255,
+        0.5451,
+        0.9098
+      ],
+      "eyeRight": [
+        1,
+        1,
+        1
+      ],
+      "eyeLeft": [
+        1,
+        1,
+        1
+      ],
+      "expression": 0,
+      "eyeRow": 0,
+      "inside": 0,
+      "opacity": 1,
+      "shadow": [
+        0.8095,
+        0.7977,
+        0.8323
+      ]
+    }
+  ],
+  "settings": "{\"panel\": {\"skin\": [1.0, 1.0, 1.0], \"expression\": 3, \"magic_opacity\": 100, \"eye_shape\": \"Down\", \"eye_color\": [0.3915725648403168, 0.14702732861042023, 1.0], \"eye_split\": false, \"eye_color_right\": [0.3915725648403168, 0.14702732861042023, 1.0], \"HairFront\": \"MOD_HairFront_Layered\", \"HairBack\": \"MOD_HairBack_Tied\", \"HairTail\": \"MOD_HairTail_HornTwin\", \"Head\": \"NONE\", \"Eyewear\": \"NONE\", \"Ears\": \"NONE\", \"Mouth\": \"MOD_Mouth_Mask\", \"Top\": \"MOD_Top_HoodieVee\", \"Outer\": \"NONE\", \"Bottom\": \"MOD_Bottom_Tight\", \"Legwear\": \"MOD_Legwear_Stocking\", \"Shoes\": \"MOD_Shoes_AnkleBoots\", \"Hands\": \"MOD_Hands_Gloves\", \"Wrist\": \"MOD_Wrist_Bangle\", \"Shoulder\": \"NONE\", \"Back\": \"NONE\", \"Aura\": \"NONE\", \"Gear\": \"MOD_Gear_Belt\"}, \"tints\": {\"M_Bangle\": [0.2704978883266449, 0.3139888048171997, 0.4019778072834015], \"M_BangleGem\": [0.21952621638774872, 0.5520114898681641, 0.9473065733909607], \"M_BottomTrim\": [0.8962692618370056, 0.8962692618370056, 0.8962692618370056], \"M_Cape\": [0.25818297266960144, 0.017641959711909294, 0.028426039963960648], \"M_CapeTrim\": [0.9473065733909607, 0.6172066330909729, 0.11953845620155334], \"M_Cloth_Bottom\": [0.6038274168968201, 0.6038274168968201, 0.6038274168968201], \"M_Cloth_Top\": [0.6038274168968201, 0.6038274168968201, 0.6038274168968201], \"M_Feather\": [0.8962692618370056, 0.8962692618370056, 0.9215819835662842], \"M_Glove\": [0.017641959711909294, 0.018500223755836487, 0.02121901698410511], \"M_Hair\": [0.024157632142305374, 0.024157632142305374, 0.024157632142305374], \"M_Halo\": [0.9473065733909607, 0.6172066330909729, 0.11953845620155334], \"M_Hat\": [0.799102783203125, 0.4072403609752655, 0.4969330430030823], \"M_Headset\": [0.012286488898098469, 0.012286488898098469, 0.012983033433556557], \"M_Helmet\": [0.09989875555038452, 0.11443541198968887, 0.04970657825469971], \"M_Horn\": [0.04518621787428856, 0.012286488898098469, 0.01599629782140255], \"M_HornBand\": [0.2015562504529953, 0.012286488898098469, 0.022173885256052017], \"M_Lens\": [0.799102783203125, 0.3005438446998596, 0.029556840658187866], \"M_Magic\": [0.029556840658187866, 0.597201943397522, 0.3613068461418152], \"M_MagicLight\": [0.45078593492507935, 1.0, 0.7835379838943481], \"M_Mask\": [0.023153364658355713, 0.020288560539484024, 0.029556840658187866], \"M_Outer\": [0.4620770215988159, 0.327778160572052, 0.2015562504529953], \"M_OuterTrim\": [0.07421360164880753, 0.07036012411117554, 0.07227186858654022], \"M_Pack\": [0.09989875555038452, 0.11443541198968887, 0.04970657825469971], \"M_PackPocket\": [0.3005438446998596, 0.21952621638774872, 0.11953845620155334], \"M_Pants\": [0.06124605983495712, 0.08021985739469528, 0.15592648088932037], \"M_Pouch\": [0.17144113779067993, 0.20507872104644775, 0.2788943350315094], \"M_PouchFlap\": [0.36625269055366516, 0.4178851544857025, 0.5209956169128418], \"M_Ribbon\": [0.4677838981151581, 0.5271152257919312, 0.6444798707962036], \"M_Shawl\": [0.36625269055366516, 0.4178851544857025, 0.5209956169128418], \"M_ShawlD\": [0.9473065733909607, 0.5775805711746216, 0.09989875555038452], \"M_ShawlDGem\": [0.8962692618370056, 0.09989875555038452, 0.15896087884902954], \"M_ShawlDLow\": [0.9473065733909607, 0.8962692618370056, 0.7835379838943481], \"M_ShawlDTrim\": [0.479320228099823, 0.2015562504529953, 0.029556840658187866], \"M_ShawlGem\": [0.21952621638774872, 0.5520114898681641, 0.9473065733909607], \"M_ShawlTrim\": [0.8549926280975342, 0.8796223402023315, 0.9301108121871948], \"M_ShoeBuckle\": [0.730461061000824, 0.4677838981151581, 0.13013651967048645], \"M_ShoeHeel\": [0.028426039963960648, 0.022173885256052017, 0.02121901698410511], \"M_Shoes\": [0.023153364658355713, 0.020288560539484024, 0.029556840658187866], \"M_ShoeSole\": [0.799102783203125, 0.799102783203125, 0.799102783203125], \"M_ShoeTrim\": [0.2541521489620209, 0.11443541198968887, 0.6307571530342102], \"M_Skirt\": [0.023153364658355713, 0.020288560539484024, 0.029556840658187866], \"M_Socks\": [1.0, 1.0, 1.0], \"M_SockStripe\": [0.07227186858654022, 0.06480327993631363, 0.06847819685935974], \"M_Stocking\": [0.029556840658187866, 0.026241226121783257, 0.029556840658187866], \"M_Sunglass\": [0.01599629782140255, 0.017641959711909294, 0.029556840658187866], \"M_Sweater\": [0.4969330430030823, 0.6514056324958801, 0.7681514024734497], \"M_Top\": [0.017641959711909294, 0.018500223755836487, 0.02121901698410511], \"M_TopAccent\": [0.485150009393692, 0.25818297266960144, 0.8069524765014648], \"M_TopTrim\": [0.485150009393692, 0.25818297266960144, 0.8069524765014648], \"M_WingBone\": [0.04518621787428856, 0.012286488898098469, 0.01599629782140255], \"M_WingSkin\": [0.2015562504529953, 0.012286488898098469, 0.022173885256052017]}}"
+}

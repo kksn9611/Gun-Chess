@@ -17,7 +17,10 @@ public static class BoardLookRenderer
     private const int LastOpaqueQueue = 2500;
     private const float InnerLineStep = 0.3f; // depth jump that counts as one part covering another
 
+    private const float FullLift = 0.11f; // brightness added to black at 100 %
+
     private static readonly int ShadeId = Shader.PropertyToID("_LookShade");
+    private static readonly int ToneId = Shader.PropertyToID("_LookTone");
     private static readonly int SourceId = Shader.PropertyToID("_LookSource");
     private static readonly int MapId = Shader.PropertyToID("_LookMap");
     private static readonly int MaskId = Shader.PropertyToID("_LookMask");
@@ -89,6 +92,7 @@ public static class BoardLookRenderer
         BoardLook.Values values = active ? look.current : default;
 
         Shader.SetGlobalVector(ShadeId, values.shade ? new Vector4(-values.shadeBottom, values.shadeTop) : Vector4.zero);
+        Shader.SetGlobalVector(ToneId, values.tone ? new Vector4(values.toneShadow, values.toneShine, values.toneLift * FullLift) : Vector4.zero);
         if (!values.map && !values.outline) return;
 
         if (material == null) material = CoreUtils.CreateEngineMaterial(look.shader);
@@ -191,7 +195,7 @@ public static class BoardLookRenderer
 
             DrawingSettings drawing = RenderingUtils.CreateDrawingSettings(MaskTag, rendering, cameraData,
                 frame.Get<UniversalLightData>(), SortingCriteria.CommonOpaque);
-            var list = new RendererListParams(rendering.cullResults, drawing, new FilteringSettings(RenderQueueRange.opaque));
+            var list = new RendererListParams(rendering.cullResults, drawing, new FilteringSettings(RenderQueueRange.all)); // all: see-through decorations keep their outline
 
             using (var builder = graph.AddRasterRenderPass<PassData>("Board Look Unit Mask", out PassData data))
             {

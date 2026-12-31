@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: "\uAD8C\uCD1D"
   m_EditorClassIdentifier: Assembly-CSharp::SynergyData
   synergyName: "\uAD8C\uCD1D"
-  icon: {fileID: 21300000, guid: f76e5a157365d9649a81f03056d5418b, type: 3}
-  inactiveIcon: {fileID: 21300000, guid: 0bfd56c1c9ca69d4fad2c8ffaa983301, type: 3}
+  icon: {fileID: 21300000, guid: 953753523f83daa4fb27bf9cb11060fd, type: 3}
+  inactiveIcon: {fileID: 21300000, guid: 0e100dc05f768fa4f8f2a89db6b3e4dd, type: 3}
+  symbol: {fileID: 3286163911610860551, guid: 6dc1c8cd53951774e834d7388b9a4d63, type: 3}
   isWeapon: 1
   description: "\uAD8C\uCD1D \uC720\uB2DB\uC740 \uC804\uBC29\uC5D0\uC11C \uC801\uC758
     \uACF5\uACA9\uC744 \uBB34\uD6A8\uD654\uD558\uAC70\uB098 \uC544\uAD70\uC744 \uC9C0\uC6D0\uD558\uACE0,
@@ -23,7 +24,7 @@ MonoBehaviour:
   - requiredCount: 2
     description: "\uBAA8\uB4E0 \uC720\uB2DB\uC758 \uCE58\uBA85\uD0C0 \uD655\uB960
       +10% \n    \uAD8C\uCD1D \uC720\uB2DB\uC740 \uB450\uBC30"
-    icon: {fileID: 21300000, guid: 81c1ddd6f9748ea4d91faa686aec3afa, type: 3}
+    icon: {fileID: 21300000, guid: 5d8d10ff477e92d48aee6732e7f3b08c, type: 3}
     sortPrimary: 3
     sortSecondary: 1
     behaviors:
@@ -32,7 +33,7 @@ MonoBehaviour:
   - requiredCount: 4
     description: "\uBAA8\uB4E0 \uC720\uB2DB\uC758 \uCE58\uBA85\uD0C0 \uD655\uB960
       +20% \n    \uAD8C\uCD1D \uC720\uB2DB\uC740 \uB450\uBC30"
-    icon: {fileID: 21300000, guid: 756ab032253014c4ba47183a38d0eda0, type: 3}
+    icon: {fileID: 21300000, guid: 83442ab8bf8807247a40d37321f87eb0, type: 3}
     sortPrimary: 2
     sortSecondary: 1
     behaviors:
@@ -41,7 +42,7 @@ MonoBehaviour:
   - requiredCount: 6
     description: "\uBAA8\uB4E0 \uC720\uB2DB\uC758 \uCE58\uBA85\uD0C0 \uD655\uB960
       +30% \n    \uAD8C\uCD1D \uC720\uB2DB\uC740 \uB450\uBC30"
-    icon: {fileID: 21300000, guid: b969a97ad28c5a841928c3a34647490c, type: 3}
+    icon: {fileID: 21300000, guid: 1b58e4b6aec8fdb45ad68cd46d967a4e, type: 3}
     sortPrimary: 1
     sortSecondary: 1
     behaviors:
@@ -50,7 +51,7 @@ MonoBehaviour:
   - requiredCount: 7
     description: "\uBAA8\uB4E0 \uC720\uB2DB\uC758 \uCE58\uBA85\uD0C0 \uD655\uB960
       +37.5% \n    \uAD8C\uCD1D \uC720\uB2DB\uC740 \uB450\uBC30"
-    icon: {fileID: 21300000, guid: d5ba494a855cd394a93d9ebc83ed56c7, type: 3}
+    icon: {fileID: 21300000, guid: 62a03eef7236b004181eb90603f3dad1, type: 3}
     sortPrimary: 0
     sortSecondary: 1
     behaviors:

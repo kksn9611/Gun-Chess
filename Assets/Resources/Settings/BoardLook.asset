@@ -22,6 +22,10 @@ MonoBehaviour:
     shade: 1
     shadeBottom: 0.15
     shadeTop: 0.2
+    tone: 1
+    toneShadow: 1
+    toneShine: 1
+    toneLift: 0.5
   slots:
   - outline: 1
     outlineWidth: 0.8
@@ -32,6 +36,10 @@ MonoBehaviour:
     shade: 1
     shadeBottom: 0.15
     shadeTop: 0.2
+    tone: 0
+    toneShadow: 0
+    toneShine: 0
+    toneLift: 0
   - outline: 0
     outlineWidth: 0
     innerLines: 0
@@ -41,6 +49,10 @@ MonoBehaviour:
     shade: 0
     shadeBottom: 0
     shadeTop: 0
+    tone: 0
+    toneShadow: 0
+    toneShine: 0
+    toneLift: 0
   - outline: 0
     outlineWidth: 0
     innerLines: 0
@@ -50,5 +62,9 @@ MonoBehaviour:
     shade: 0
     shadeBottom: 0
     shadeTop: 0
+    tone: 0
+    toneShadow: 0
+    toneShine: 0
+    toneLift: 0
   slotUsed: 010000
   shader: {fileID: 4800000, guid: 0878c5e8443cb1446995bec9f0c8e711, type: 3}

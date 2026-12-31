@@ -18,7 +18,7 @@ public class UnitStatusWindow : MonoBehaviour
     [SerializeField] private TextMeshProUGUI priceText;     // gold cost with coin sprite
     [SerializeField] private TextMeshProUGUI metaText;      // star + traits
     [SerializeField] private Image hpFill;                  // HP bar fill (Filled Horizontal)
-    [SerializeField] private TextMeshProUGUI hpText;        // "curHP / maxHP" overlay
+    [SerializeField] private TextMeshProUGUI hpText;        // "curHP / maxHP (+shield)" overlay
     [SerializeField] private Image mpFill;                  // MP bar fill (Filled Horizontal)
     [SerializeField] private TextMeshProUGUI mpText;        // "curMP / maxMP" overlay
     [SerializeField] private SynergyRowUI[] traitRows;      // shop-style trait rows (icon + name)
@@ -35,8 +35,8 @@ public class UnitStatusWindow : MonoBehaviour
 
     private void Awake()
     {
+        // UnitStatusController hides the window at start. Hiding here would swallow the first Show, which triggers this Awake.
         if (panel == null) panel = (RectTransform)transform;
-        Hide();
     }
 
     private void OnDisable() => Unbind(); // drop event refs if the window is disabled/destroyed
@@ -53,6 +53,7 @@ public class UnitStatusWindow : MonoBehaviour
         SetHeader(s.UnitData, s.StarLevel);
         SetTraits(s.UnitData);
         SetBars(s.CurrentHp, s.CurrentMaxHp, s.CurrentMp, s.CurrentMaxMp);
+        OnShieldChanged(s.CurrentShield, s.CurrentMaxHp);
         if (statsText != null) statsText.text = BuildLiveStats(s);
         SetSkill(s.UnitData.skill);
 
@@ -81,6 +82,7 @@ public class UnitStatusWindow : MonoBehaviour
         Unbind();
         boundStats = stats;
         boundStats.OnHpChanged += OnHpChanged;
+        boundStats.OnShieldChanged += OnShieldChanged;
         boundStats.OnMpChanged += OnMpChanged;
         // Poll the text stats (Attack, Atk Speed, ...) since they have no per-change events.
         if (refreshInterval > 0f) InvokeRepeating(nameof(RefreshStats), refreshInterval, refreshInterval);
@@ -91,13 +93,21 @@ public class UnitStatusWindow : MonoBehaviour
         if (boundStats != null)
         {
             boundStats.OnHpChanged -= OnHpChanged;
+            boundStats.OnShieldChanged -= OnShieldChanged;
             boundStats.OnMpChanged -= OnMpChanged;
         }
         CancelInvoke(nameof(RefreshStats));
         boundStats = null;
     }
 
-    private void OnHpChanged(float cur, float max) => SetBar(hpFill, hpText, cur, max);
+    private void OnHpChanged(float cur, float max)
+    {
+        SetBar(hpFill, hpText, cur, max);
+        int shield = Mathf.RoundToInt(boundStats.CurrentShield);
+        if (hpText != null && shield > 0) hpText.text += $" (+{shield})";
+    }
+
+    private void OnShieldChanged(float shield, float max) => OnHpChanged(boundStats.CurrentHp, boundStats.CurrentMaxHp);
     private void OnMpChanged(float cur, float max) => SetBar(mpFill, mpText, cur, max);
 
     /// <summary>Re-read the shown unit's live stats (buffs/debuffs change these mid-combat).</summary>

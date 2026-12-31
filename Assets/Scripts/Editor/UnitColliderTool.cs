@@ -9,7 +9,7 @@ using UnityEngine;
 public static class UnitColliderTool
 {
     private const string UnitsRoot   = "Assets/Resources/Prefabs/Units";
-    private const string ReferencePath = "Assets/Resources/Prefabs/Units/Mystic_Units/Star1/Mystic_1_Star1.prefab";
+    private const string ReferencePath = "Assets/Resources/Prefabs/Units/Soldier/Mystic_Units/Star1/Mystic_1_Star1.prefab";
 
     // Exact settings copied from Mystic_1_Star1.
     private const float   Radius = 0.5f;

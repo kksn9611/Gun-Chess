@@ -2,7 +2,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Tools > Units > Board Look: try out unit outline, map color and unit shading while the game runs.
+/// Tools > Units > Board Look: try out unit outline, map color, unit shading and surface while the game runs.
 /// Changes are saved right away; one button returns to the original look.
 /// </summary>
 public class BoardLookWindow : EditorWindow
@@ -103,6 +103,14 @@ public class BoardLookWindow : EditorWindow
         {
             v.shadeTop = Percent("머리 쪽 밝게", v.shadeTop, 50);
             v.shadeBottom = Percent("발 쪽 어둡게", v.shadeBottom);
+        }
+
+        v.tone = Header("캐릭터 재질", v.tone);
+        using (new EditorGUI.DisabledScope(!v.tone))
+        {
+            v.toneShadow = Percent("그림자 두 단계", v.toneShadow);
+            v.toneShine = Percent("머리카락 윤기", v.toneShine);
+            v.toneLift = Percent("어두운 옷 밝게", v.toneLift);
         }
         return v;
     }
